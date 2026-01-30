@@ -1,0 +1,104 @@
+
+:root {
+    --primary-blue: #0f172a;
+    --brand-blue: #2563eb;
+    --accent-cyan: #22d3ee;
+    --bg-slate: #f8fafc;
+    --glass: rgba(255, 255, 255, 0.75);
+    --shogi-gold: #d4af37;
+}
+
+body {
+    font-family: 'Zen Maru Gothic', sans-serif;
+    background-color: var(--bg-slate);
+    color: var(--primary-blue);
+    overflow-x: hidden;
+}
+
+/* 背景：将棋のマス目を模したグリッドパターン */
+.bg-grid {
+    position: fixed;
+    inset: 0;
+    background-image: 
+        linear-gradient(rgba(37, 99, 235, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(37, 99, 235, 0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    z-index: -2;
+}
+
+/* 浮遊するオーブ（強化版） */
+.orb {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(120px);
+    z-index: -1;
+    opacity: 0.25;
+    animation: float 20s infinite alternate ease-in-out;
+}
+.orb-1 { width: 600px; height: 600px; background: var(--brand-blue); top: -200px; left: -100px; }
+.orb-2 { width: 500px; height: 500px; background: var(--accent-cyan); bottom: -100px; right: -100px; animation-delay: -5s; }
+
+@keyframes float {
+    0% { transform: translate(0, 0) scale(1) rotate(0deg); }
+    100% { transform: translate(150px, 100px) scale(1.1) rotate(15deg); }
+}
+
+/* グラスモーフィズム */
+.glass {
+    background: var(--glass);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+/* セクション表示（クロスフェード） */
+.page-transition {
+    animation: pageEnter 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes pageEnter {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* カードの Stagger アニメーション */
+.stagger-item {
+    opacity: 0;
+    transform: translateY(30px);
+    animation: staggerIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes staggerIn {
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* 詳しく見るボタンのホバーエフェクト */
+.btn-magnetic {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.btn-magnetic::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: white;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+.btn-magnetic:hover::after {
+    opacity: 0.1;
+}
+.btn-magnetic:active {
+    transform: scale(0.95);
+}
+
+/* 装飾的なテキスト */
+.text-outline {
+    -webkit-text-stroke: 1px var(--brand-blue);
+    color: transparent;
+}
+
+/* カスタムスクロールバー */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--brand-blue); border-radius: 10px; }
